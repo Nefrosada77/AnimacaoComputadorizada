@@ -5,6 +5,7 @@ extends CharacterBody3D
 @export var interact_area : Area3D
 @export var hand_marker : Marker3D
 @export var look_at_mod : LookAtModifier3D
+@onready var animation: AnimationPlayer = $AnimationPlayer
 
 var interactable
 var interacting = false
@@ -52,7 +53,8 @@ func _physics_process(delta: float) -> void:
 							tween.tween_property(hand_marker, "global_position", interactable.global_position, 0.3).set_ease(Tween.EASE_IN_OUT)
 							tween.tween_property(hand_marker, "global_position", begin_position, 0.3).set_ease(Tween.EASE_OUT_IN)
 							await tween.step_finished
-							#interactable.get_parent().queue_free()
+							animation.play("pickup", -1, 3.0)
+							interactable.get_parent().queue_free()
 							await tween.finished
 							tween.kill()
 							interacting = false
