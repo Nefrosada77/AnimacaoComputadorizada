@@ -473,11 +473,7 @@ blend_shape_mode = 0
 [sub_resource type="JointLimitationCone3D" id="JointLimitationCone3D_jnaue"]
 
 [sub_resource type="JointLimitationCone3D" id="JointLimitationCone3D_0v265"]
-angle = 2.6179938
-
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_wa5vi"]
-radius = 0.44970703
-height = 1.8740234
+angle = 2.268928
 
 [node name="Node3D" type="Node3D" unique_id=696610122]
 
@@ -506,7 +502,8 @@ visible = false
 
 [node name="LeftSpringArm" type="SpringArm3D" parent="CharacterBody3D" unique_id=1932691828]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.1, 1, 0)
-margin = 0.075
+spring_length = 5.0
+margin = 0.07
 
 [node name="Left Foot Marker" type="Marker3D" parent="CharacterBody3D/LeftSpringArm" unique_id=685965286]
 transform = Transform3D(-1, 8.742277e-08, 0, 7.5710346e-08, 0.86602527, 0.5, 4.3711392e-08, 0.5, -0.86602527, 0, 0, 1)
@@ -517,7 +514,8 @@ mesh = SubResource("SphereMesh_a0dc1")
 
 [node name="RightSpringArm" type="SpringArm3D" parent="CharacterBody3D" unique_id=1969639883]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.1, 1, 0)
-margin = 0.075
+spring_length = 5.0
+margin = 0.07
 
 [node name="Right Foot Marker" type="Marker3D" parent="CharacterBody3D/RightSpringArm" unique_id=1431510397]
 transform = Transform3D(-1, 8.742277e-08, 0, 7.5710346e-08, 0.86602527, 0.5, 4.3711392e-08, 0.5, -0.86602527, 0, 0, 1)
@@ -1122,10 +1120,6 @@ settings/0/copy = 6
 settings/0/axes = 7
 settings/0/invert = 0
 settings/0/additive = false
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D" unique_id=1778489370]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9379883, 0)
-shape = SubResource("CapsuleShape3D_wa5vi")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=436175149]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.82757306, 1.2806177)

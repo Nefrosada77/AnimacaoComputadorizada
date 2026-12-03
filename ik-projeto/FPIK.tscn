@@ -471,6 +471,10 @@ _surfaces = [{
 }]
 blend_shape_mode = 0
 
+[sub_resource type="JointLimitationCone3D" id="JointLimitationCone3D_n8til"]
+
+[sub_resource type="JointLimitationCone3D" id="JointLimitationCone3D_uh52i"]
+
 [sub_resource type="Animation" id="Animation_tjppr"]
 resource_name = "Idle"
 length = 0.001
@@ -485,6 +489,31 @@ _data = {
 }
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_a0dc1"]
+radius = 0.22851563
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mgyoq"]
+size = Vector3(0.59716797, 0.43743896, 0.1773653)
+
+[sub_resource type="LabelSettings" id="LabelSettings_tjppr"]
+font_size = 45
+outline_size = 16
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_1s5k1"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_6yjb0"]
+top_radius = 0.05
+bottom_radius = 0.05
+height = 0.1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_tjppr"]
+top_radius = 0.025
+bottom_radius = 0.025
+height = 0.05
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_tjppr"]
+height = 0.12673187
+radius = 0.05419922
 
 [node name="CSGCombiner3D" type="CSGCombiner3D" unique_id=814980326]
 use_collision = true
@@ -516,9 +545,12 @@ mesh = SubResource("BoxMesh_a0dc1")
 transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, -0.5, 0.913, 0)
 mesh = SubResource("BoxMesh_a0dc1")
 
-[node name="CharacterBody3D" type="CharacterBody3D" parent="." unique_id=219762422]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0)
+[node name="CharacterBody3D" type="CharacterBody3D" parent="." unique_id=219762422 node_paths=PackedStringArray("interact_area", "hand_marker", "interact_label")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.489864, 0, 0)
 script = ExtResource("1_tjppr")
+interact_area = NodePath("Area3D")
+hand_marker = NodePath("LeftHandMarker")
+interact_label = NodePath("../Label")
 
 [node name="T-Pose" type="Node3D" parent="CharacterBody3D" unique_id=1833960723]
 
@@ -1020,7 +1052,6 @@ skin = SubResource("Skin_7tb8n")
 skeleton = NodePath("..")
 
 [node name="LookAtModifier3D" type="LookAtModifier3D" parent="CharacterBody3D/T-Pose/Skeleton3D" unique_id=735942511]
-target_node = NodePath("../../Camera3D/Marker3D")
 bone_name = "mixamorig_Head"
 bone = 5
 use_angle_limitation = true
@@ -1030,13 +1061,25 @@ primary_damp_threshold = 1.0
 secondary_limit_angle = 3.0543263
 secondary_damp_threshold = 1.0
 
-[node name="Camera3D" type="Camera3D" parent="CharacterBody3D/T-Pose" unique_id=1125641055]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 1.6, 0.019371666)
-fov = 90.0
-near = 0.2
-
-[node name="Marker3D" type="Marker3D" parent="CharacterBody3D/T-Pose/Camera3D" unique_id=2073454397]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5)
+[node name="CCDIK3D" type="CCDIK3D" parent="CharacterBody3D/T-Pose/Skeleton3D" unique_id=1512440496]
+setting_count = 1
+settings/0/target_node = NodePath("../../../LeftHandMarker")
+settings/0/root_bone_name = "mixamorig_LeftArm"
+settings/0/root_bone = 8
+settings/0/end_bone_name = "mixamorig_LeftHand"
+settings/0/end_bone = 10
+settings/0/extend_end_bone = false
+settings/0/joint_count = 3
+settings/0/joints/0/rotation_axis = 3
+settings/0/joints/0/limitation = SubResource("JointLimitationCone3D_n8til")
+settings/0/joints/0/limitation/right_axis = 0
+settings/0/joints/0/limitation/rotation_offset = Quaternion(0, 0, 0.3, 1)
+settings/0/joints/1/rotation_axis = 2
+settings/0/joints/1/limitation = SubResource("JointLimitationCone3D_uh52i")
+settings/0/joints/1/limitation/right_axis = 0
+settings/0/joints/1/limitation/rotation_offset = Quaternion(0, 0, 0.5, 1)
+settings/0/joints/2/rotation_axis = 3
+settings/0/joints/2/limitation = null
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="CharacterBody3D/T-Pose" unique_id=1374933268]
 libraries/ = SubResource("AnimationLibrary_pb87s")
@@ -1044,3 +1087,51 @@ libraries/ = SubResource("AnimationLibrary_pb87s")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D" unique_id=234065023]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("CapsuleShape3D_a0dc1")
+
+[node name="LeftHandMarker" type="Marker3D" parent="CharacterBody3D" unique_id=2118732709]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0.85, 0.075)
+
+[node name="Area3D" type="Area3D" parent="CharacterBody3D" unique_id=1973173699]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D/Area3D" unique_id=623560528]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.20141602, 0.21792436, 0.38599634)
+shape = SubResource("BoxShape3D_mgyoq")
+
+[node name="Label" type="Label" parent="." unique_id=913536784]
+visible = false
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -22.0
+offset_right = 288.0
+offset_bottom = 84.0
+grow_vertical = 2
+text = "INTERACT"
+label_settings = SubResource("LabelSettings_tjppr")
+
+[node name="Object" type="MeshInstance3D" parent="." unique_id=832959482]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.080097556, 1.0409504, 0)
+mesh = SubResource("ArrayMesh_1s5k1")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Object" unique_id=775032143]
+mesh = SubResource("CylinderMesh_6yjb0")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Object" unique_id=1059056799]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.053809166, 0)
+mesh = SubResource("CylinderMesh_tjppr")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Object" unique_id=1089813180 groups=["interact"]]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Object/StaticBody3D" unique_id=1731075430]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.013469696, 0)
+shape = SubResource("CylinderShape3D_tjppr")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1125641055]
+transform = Transform3D(-4.371139e-08, 0.34202012, -0.9396926, 0, 0.9396926, 0.34202012, 1, 1.4950174e-08, -4.1075268e-08, -1.7, 2, 0)
+current = true
+fov = 90.0
+near = 0.195
+
+[connection signal="body_entered" from="CharacterBody3D/Area3D" to="CharacterBody3D" method="_on_area_3d_body_entered"]
+[connection signal="body_exited" from="CharacterBody3D/Area3D" to="CharacterBody3D" method="_on_area_3d_body_exited"]
