@@ -1,0 +1,11 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://do1quojqb1b0d"]
+
+[ext_resource type="Texture2D" uid="uid://d3llmymqcn2bm" path="res://Character/IKtestObject_packed0_diffuse.png" id="1_uwsr0"]
+[ext_resource type="Texture2D" uid="uid://7fgp4nyctows" path="res://Character/IKtestObject_packed0_normal.png" id="2_rd8lp"]
+
+[resource]
+albedo_texture = ExtResource("1_uwsr0")
+metallic = 1.0
+metallic_texture = ExtResource("2_rd8lp")
+normal_enabled = true
+normal_texture = ExtResource("2_rd8lp")
