@@ -4,7 +4,6 @@ extends CharacterBody3D
 @export var right_leg : SpringArm3D
 @export var interact_area : Area3D
 @export var hand_marker : Marker3D
-@export var interact_label : Label
 @export var look_at_mod : LookAtModifier3D
 
 var interactable
@@ -53,7 +52,7 @@ func _physics_process(delta: float) -> void:
 							tween.tween_property(hand_marker, "global_position", interactable.global_position, 0.3).set_ease(Tween.EASE_IN_OUT)
 							tween.tween_property(hand_marker, "global_position", begin_position, 0.3).set_ease(Tween.EASE_OUT_IN)
 							await tween.step_finished
-							interactable.get_parent().queue_free()
+							#interactable.get_parent().queue_free()
 							await tween.finished
 							tween.kill()
 							interacting = false
@@ -65,11 +64,11 @@ func _on_area_3d_body_entered(body: Node3D) -> void:
 	if body.is_in_group('interact'):
 		interactable = body
 		look_at_mod.target_node = interactable.get_path()
-		interact_label.set_visible(true)
+		body.get_parent().get_child(0).set_visible(true)
 
 
 func _on_area_3d_body_exited(body: Node3D) -> void:
 	if body.is_in_group('interact'):
 		interactable = null
 		look_at_mod.target_node = ""
-		interact_label.set_visible(false)
+		body.get_parent().get_child(0).set_visible(false)

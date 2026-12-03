@@ -475,29 +475,11 @@ blend_shape_mode = 0
 
 [sub_resource type="JointLimitationCone3D" id="JointLimitationCone3D_uh52i"]
 
-[sub_resource type="Animation" id="Animation_tjppr"]
-resource_name = "Idle"
-length = 0.001
-
-[sub_resource type="Animation" id="Animation_pnxjr"]
-length = 0.001
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_pb87s"]
-_data = {
-&"Idle": SubResource("Animation_tjppr"),
-&"RESET": SubResource("Animation_pnxjr")
-}
-
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_a0dc1"]
 radius = 0.22851563
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_mgyoq"]
 size = Vector3(0.59716797, 0.43743896, 0.1773653)
-
-[sub_resource type="LabelSettings" id="LabelSettings_tjppr"]
-font_size = 45
-outline_size = 16
-outline_color = Color(0, 0, 0, 1)
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_1s5k1"]
 
@@ -545,12 +527,12 @@ mesh = SubResource("BoxMesh_a0dc1")
 transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, -0.5, 0.913, 0)
 mesh = SubResource("BoxMesh_a0dc1")
 
-[node name="CharacterBody3D" type="CharacterBody3D" parent="." unique_id=219762422 node_paths=PackedStringArray("interact_area", "hand_marker", "interact_label")]
+[node name="CharacterBody3D" type="CharacterBody3D" parent="." unique_id=219762422 node_paths=PackedStringArray("interact_area", "hand_marker", "look_at_mod")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.489864, 0, 0)
 script = ExtResource("1_tjppr")
 interact_area = NodePath("Area3D")
 hand_marker = NodePath("LeftHandMarker")
-interact_label = NodePath("../Label")
+look_at_mod = NodePath("T-Pose/Skeleton3D/LookAtModifier3D")
 
 [node name="T-Pose" type="Node3D" parent="CharacterBody3D" unique_id=1833960723]
 
@@ -1061,7 +1043,7 @@ primary_damp_threshold = 1.0
 secondary_limit_angle = 3.0543263
 secondary_damp_threshold = 1.0
 
-[node name="CCDIK3D" type="CCDIK3D" parent="CharacterBody3D/T-Pose/Skeleton3D" unique_id=1512440496]
+[node name="JacobianIK3D" type="JacobianIK3D" parent="CharacterBody3D/T-Pose/Skeleton3D" unique_id=1880373913]
 setting_count = 1
 settings/0/target_node = NodePath("../../../LeftHandMarker")
 settings/0/root_bone_name = "mixamorig_LeftArm"
@@ -1073,16 +1055,13 @@ settings/0/joint_count = 3
 settings/0/joints/0/rotation_axis = 3
 settings/0/joints/0/limitation = SubResource("JointLimitationCone3D_n8til")
 settings/0/joints/0/limitation/right_axis = 0
-settings/0/joints/0/limitation/rotation_offset = Quaternion(0, 0, 0.3, 1)
+settings/0/joints/0/limitation/rotation_offset = Quaternion(0, 0, 0, 1)
 settings/0/joints/1/rotation_axis = 2
 settings/0/joints/1/limitation = SubResource("JointLimitationCone3D_uh52i")
 settings/0/joints/1/limitation/right_axis = 0
-settings/0/joints/1/limitation/rotation_offset = Quaternion(0, 0, 0.5, 1)
+settings/0/joints/1/limitation/rotation_offset = Quaternion(0, 0, 0, 1)
 settings/0/joints/2/rotation_axis = 3
 settings/0/joints/2/limitation = null
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="CharacterBody3D/T-Pose" unique_id=1374933268]
-libraries/ = SubResource("AnimationLibrary_pb87s")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D" unique_id=234065023]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
@@ -1098,21 +1077,14 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.20141602, 0.21792436, 0.38599634)
 shape = SubResource("BoxShape3D_mgyoq")
 
-[node name="Label" type="Label" parent="." unique_id=913536784]
-visible = false
-anchors_preset = 4
-anchor_top = 0.5
-anchor_bottom = 0.5
-offset_top = -22.0
-offset_right = 288.0
-offset_bottom = 84.0
-grow_vertical = 2
-text = "INTERACT"
-label_settings = SubResource("LabelSettings_tjppr")
-
 [node name="Object" type="MeshInstance3D" parent="." unique_id=832959482]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.080097556, 1.0409504, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.027047396, 1.0409504, 0)
 mesh = SubResource("ArrayMesh_1s5k1")
+
+[node name="Label3D" type="Label3D" parent="Object" unique_id=674493165]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.22468972, 0)
+billboard = 1
+text = "F - Pick Up"
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Object" unique_id=775032143]
 mesh = SubResource("CylinderMesh_6yjb0")
